@@ -32,6 +32,7 @@ My two signals are LLM-based classification and type-token ratio. I will prompt 
 - Emotional authenticity
 - Structural "assistant-ness" (headers, lists, hedges)
 - Idiosyncrasy / unexpectedness of word choices
+- Empathy authenticity — distinguishes scripted AI empathy from real human empathy
 
 From those scores, Claude will compute a single 0–1 score, apply thresholds to assign a label, and factor in how consistent the features are to determine confidence. Claude will return a JSON object with the feature scores, label, confidence level, and a one-line summary of what's driving the decision.
 
@@ -245,6 +246,10 @@ But here's the thing: While Al writing tools can be useful, they're far from a c
 
 (human written)
 
+**second signal + confidence scoring**: I'll provide detection signals, uncertainty representation and diagram to have Claude generate the second signal function and scoring logic. I will write a testing script with examples and ground truth to test scores for the model's judgment, and use those results to tune. 
+
+
+**production layer**: I'll provide label variants, appeals workflow and diagram, and have Claude to create label generation logic and the appeal endpoint. I will test all three label variants are reachable and that an appeal updates status correctly.
 
 
 

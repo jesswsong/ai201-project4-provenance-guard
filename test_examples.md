@@ -1,3 +1,6 @@
+
+The first 4 examples are from Codepath, example 5-7 is from https://www.linkedin.com/pulse/comparison-aigenerated-humanwritten-content-theo-vasilis-4ao9e, and I pulled the last example from my personal voice chat with Claude.
+
 # Clearly AI-generated (should score high)
 "Artificial intelligence represents a transformative paradigm shift in modern society. 
 It is important to note that while the benefits of AI are numerous, it is equally 

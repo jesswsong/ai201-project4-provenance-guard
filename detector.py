@@ -40,13 +40,21 @@ Features:
   4. structural_assistant – prevalence of headers, bullet lists, hedging phrases
      (invert: 0 means lots of AI structure, 10 means none)
   5. lexical_idiosyncrasy – unexpected or distinctive word choices
+  6. empathy_authenticity – distinguish performed empathy from real empathy.
+     AI-generated supportive/therapeutic text uses scripted patterns: open-ended
+     follow-up questions ("Did something happen, or is it more like...?"), mirroring
+     phrases ("I'm here to listen"), permission-giving ("you don't have to..."),
+     and generic emotional validation with no personal grounding.
+     Score 0 if the empathy feels scripted and universal (AI assistant style).
+     Score 10 if emotional engagement is specific, grounded, and unpredictable.
+     Score 5 if the text is not empathetic in nature (neutral/informational).
 
 Then compute:
-  raw_score = mean of the five feature scores, divided by 10  → float in [0, 1]
+  raw_score = mean of the six feature scores, divided by 10  → float in [0, 1]
               (0 = likely AI, 1 = likely human)
 
 Also rate your own confidence in this assessment:
-  confidence = float in [0, 1], where 1 means all five features agree strongly.
+  confidence = float in [0, 1], where 1 means all six features agree strongly.
 
 Return ONLY a JSON object — no prose, no markdown fences — with this exact shape:
 {
@@ -55,7 +63,8 @@ Return ONLY a JSON object — no prose, no markdown fences — with this exact s
     "concrete_specifics":    <int 0-10>,
     "emotional_authenticity":<int 0-10>,
     "structural_assistant":  <int 0-10>,
-    "lexical_idiosyncrasy":  <int 0-10>
+    "lexical_idiosyncrasy":  <int 0-10>,
+    "empathy_authenticity":  <int 0-10>
   },
   "raw_score":  <float 0-1>,
   "confidence": <float 0-1>,
@@ -184,7 +193,7 @@ def _combine(llm: dict, stylo: dict) -> tuple[float, float]:
     return round(score, 4), round(confidence, 4)
 
 
-_CONFIDENCE_THRESHOLD = 0.6   # below this, always return Uncertain (planning.md §Design)
+_CONFIDENCE_THRESHOLD = 0.5   # below this, always return Uncertain (planning.md §Design)
 
 def transparent_label(score: float, confidence: float) -> dict:
     """

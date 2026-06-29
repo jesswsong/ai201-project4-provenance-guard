@@ -46,9 +46,3 @@ for i, (header, text) in enumerate(cases, 1):
     print(f"    LLM:         {llm['raw_score']:.2f} (conf={llm['confidence']:.2f}) — {llm['summary']}")
     print(f"    Stylometric: {stylo['raw_score']:.2f} (conf={stylo['confidence']:.2f})  ttr={stylo['ttr']:.2f}  slv={stylo['slv']:.2f}")
     print("-" * 70)
-
-for i in $(seq 1 10); do
-  curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:5001/submit \
-    -H "Content-Type: application/json" \
-    -d '{"text": "This is a test submission for rate limit testing purposes only.", "creator_id": "ratelimit-test"}'
-done
